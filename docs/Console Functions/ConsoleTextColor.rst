@@ -1,0 +1,86 @@
+.. _ConsoleTextColor:
+
+================
+ConsoleTextColor
+================
+
+Alias for ConsoleStdOutColor
+
+::
+
+   ConsoleTextColor PROTO lpszConText:DWORD, Color:DWORD
+
+
+**Parameters**
+
+* ``lpszConText`` - pointer to a string to output to the console.
+
+* ``Color`` - constant defining which colors to use for foreground or background
+
+
+
+**Returns**
+
+No of bytes output to console, which is the length of the lpszConText string.
+
+
+
+**Notes**
+
+Color constants can be a combination of the following:
+
+- ``FOREGROUND_BLUE``
+- ``FOREGROUND_GREEN``
+- ``FOREGROUND_RED``
+- ``FOREGROUND_INTENSITY``
+- ``FOREGROUND_WHITE``
+- ``FOREGROUND_YELLOW``
+- ``FOREGROUND_CYAN``
+- ``FOREGROUND_MAGENTA``
+- ``FOREGROUND_BLACK``
+- ``BACKGROUND_BLUE``
+- ``BACKGROUND_GREEN``
+- ``BACKGROUND_RED``
+- ``BACKGROUND_INTENSITY``
+- ``BACKGROUND_WHITE``
+- ``BACKGROUND_YELLOW``
+- ``BACKGROUND_CYAN``
+- ``BACKGROUND_MAGENTA``
+- ``BACKGROUND_BLACK``
+- ``FOREGROUND_INTENSE_RED``
+- ``FOREGROUND_INTENSE_GREEN``
+- ``FOREGROUND_INTENSE_BLUE``
+- ``FOREGROUND_INTENSE_WHITE``
+- ``FOREGROUND_INTENSE_YELLOW``
+- ``FOREGROUND_INTENSE_CYAN``
+- ``FOREGROUND_INTENSE_MAGENTA``
+- ``BACKGROUND_INTENSE_RED``
+- ``BACKGROUND_INTENSE_GREEN``
+- ``BACKGROUND_INTENSE_BLUE``
+- ``BACKGROUND_INTENSE_WHITE``
+- ``BACKGROUND_INTENSE_YELLOW``
+- ``BACKGROUND_INTENSE_CYAN``
+- ``BACKGROUND_INTENSE_MAGENTA``
+
+
+**Examples**
+
+::
+
+
+   .data
+   szConsoleMsg db "Welcome to the console.",0
+   szCRLF DB 13,10,0
+
+   .code
+
+   Invoke ConsoleTextColor, Addr szConsoleMsg, FOREGROUND_INTENSITY
+   Invoke ConsoleText, Addr szCRLF
+
+
+
+
+**See Also**
+
+:ref:`ConsoleStdErr<ConsoleStdErr>`, :ref:`ConsoleError<ConsoleError>`, :ref:`ConsoleStdOut<ConsoleStdOut>`, :ref:`ConsoleText<ConsoleText>`, :ref:`ConsoleStdOutColor<ConsoleStdOutColor>`, :ref:`ConsoleStdIn<ConsoleStdIn>`
+
